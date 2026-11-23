@@ -5,21 +5,37 @@
             <!-- Col 1: Brand & Identity -->
             <div class="lg:col-span-2 space-y-4">
                 <div class="flex items-center gap-3">
-                    <div class="h-11 bg-white px-2.5 py-1.5 rounded-xl flex items-center justify-center shadow-md">
+                    <div class="h-11 bg-white px-3 py-1.5 rounded-full flex items-center justify-center shadow-md">
                         <img src="{{ asset('images/logo-feb-unwahas.png') }}" alt="Logo FEB UNWAHAS" class="h-8 w-auto object-contain">
                     </div>
                     <div>
                         <div class="flex items-center gap-1.5">
-                            <span class="text-xl font-extrabold text-white tracking-tight">ICSET</span>
-                            <span class="text-xs font-black px-2 py-0.5 rounded-full bg-[#D45060] text-white border border-[#D45060]">2027</span>
+                            <span class="text-xl font-black text-white tracking-tight">ICSET</span>
+                            <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-[#D45060] text-white">2027</span>
                         </div>
-                        <span class="text-[11px] font-semibold text-slate-300 uppercase tracking-wider">{{ __('Faculty of Economics & Business UNWAHAS') }}</span>
+                        <span class="text-[11px] font-bold text-[#F3E6D5]/80 uppercase tracking-wider">{{ __('Faculty of Economics & Business UNWAHAS') }}</span>
                     </div>
                 </div>
 
                 <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-sm">
                     {{ __('The 1st International Conference on Sustainable Economic Transformation: Digital Intelligence, Responsible Business and Inclusive Development.') }}
                 </p>
+
+                <!-- Kadu Circular Social Media Buttons -->
+                <div class="pt-2 flex items-center gap-2.5">
+                    <a href="https://instagram.com/feb_unwahas" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white text-[#800020] hover:bg-[#D45060] hover:text-white flex items-center justify-center shadow-md hover:scale-110 transition-all duration-300" title="Instagram">
+                        <i data-lucide="instagram" class="w-4 h-4"></i>
+                    </a>
+                    <a href="https://youtube.com/@febunwahas" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white text-[#800020] hover:bg-[#D45060] hover:text-white flex items-center justify-center shadow-md hover:scale-110 transition-all duration-300" title="YouTube">
+                        <i data-lucide="youtube" class="w-4 h-4"></i>
+                    </a>
+                    <a href="https://feb.unwahas.ac.id" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white text-[#800020] hover:bg-[#D45060] hover:text-white flex items-center justify-center shadow-md hover:scale-110 transition-all duration-300" title="Website FEB">
+                        <i data-lucide="globe" class="w-4 h-4"></i>
+                    </a>
+                    <a href="mailto:{{ $conference['email'] }}" class="w-10 h-10 rounded-full bg-white text-[#800020] hover:bg-[#D45060] hover:text-white flex items-center justify-center shadow-md hover:scale-110 transition-all duration-300" title="Email Secretariat">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                    </a>
+                </div>
 
                 <div class="pt-2 text-xs text-slate-300 space-y-1">
                     <p class="flex items-center gap-2">

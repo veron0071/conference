@@ -115,10 +115,51 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
+    <!-- Lenis Smooth Scrolling (Kadu-style inertia scrolling) -->
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
+        /* Lenis smooth scroll styles */
+        html.lenis, html.lenis body {
+            height: auto;
+        }
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+        .lenis.lenis-scrolling iframe {
+            pointer-events: none;
+        }
+
+        /* Kadu-inspired smooth card lift & micro-interactions */
+        .kadu-card-hover {
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .kadu-card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -15px rgba(128, 0, 32, 0.18);
+        }
+
+        /* Rotating Stamp Animation (Kadu signature badge) */
+        @keyframes kadu-spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .kadu-spin {
+            animation: kadu-spin-slow 16s linear infinite;
+        }
+        .kadu-spin:hover {
+            animation-play-state: paused;
+        }
+
         /* Crisp solid background with subtle architectural grid (NO gradients) */
         .hero-pattern {
             background-color: #800020;
@@ -193,6 +234,40 @@
         // Initialize Lucide Icons
         lucide.createIcons();
 
+        // Initialize Lenis Smooth Scroll (Kadu inertia scrolling effect)
+        try {
+            if (typeof Lenis !== 'undefined') {
+                const lenis = new Lenis({
+                    duration: 1.15,
+                    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                    smoothWheel: true,
+                    smoothTouch: false
+                });
+
+                function raf(time) {
+                    lenis.raf(time);
+                    requestAnimationFrame(raf);
+                }
+                requestAnimationFrame(raf);
+
+                // Smooth scroll anchor links
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function (e) {
+                        const targetId = this.getAttribute('href');
+                        if (targetId && targetId !== '#') {
+                            const targetElem = document.querySelector(targetId);
+                            if (targetElem) {
+                                e.preventDefault();
+                                lenis.scrollTo(targetElem, { offset: -90 });
+                            }
+                        }
+                    });
+                });
+            }
+        } catch (e) {
+            console.warn('Lenis smooth scroll failed to initialize:', e);
+        }
+
         // Mobile Menu Toggle
         const menuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
@@ -202,16 +277,17 @@
             });
         }
 
-        // Active Navbar on Scroll
+        // Active Floating Navbar on Scroll
         window.addEventListener('scroll', () => {
             const navbar = document.getElementById('main-nav');
-            if (!navbar) return;
-            if (window.scrollY > 20) {
-                navbar.classList.add('shadow-xl', 'bg-[#800020]');
-                navbar.classList.remove('bg-[#800020]/95');
+            const pillContainer = document.getElementById('nav-pill-container');
+            if (!navbar || !pillContainer) return;
+            if (window.scrollY > 30) {
+                pillContainer.classList.add('shadow-2xl', 'bg-white', 'border-[#800020]/20');
+                pillContainer.classList.remove('bg-white/95');
             } else {
-                navbar.classList.remove('shadow-xl', 'bg-[#800020]');
-                navbar.classList.add('bg-[#800020]/95');
+                pillContainer.classList.remove('shadow-2xl', 'bg-white', 'border-[#800020]/20');
+                pillContainer.classList.add('bg-white/95');
             }
         });
     </script>

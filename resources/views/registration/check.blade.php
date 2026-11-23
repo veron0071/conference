@@ -6,15 +6,20 @@
 <section class="pt-32 pb-20 bg-[#FFF9F2] min-h-screen">
     <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="text-center mb-8">
-            <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#800020] mb-4 transition-colors">
-                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <!-- Top Navigation Bar (Separated Breadcrumb & Status Pill) -->
+        <div class="flex items-center justify-between mb-8">
+            <a href="{{ route('home') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-[#F3E6D5] text-xs font-extrabold text-slate-700 hover:text-[#800020] border border-[#F3E6D5] shadow-xs hover:shadow-md transition-all">
+                <i data-lucide="arrow-left" class="w-4 h-4 text-[#D45060]"></i>
                 <span>{{ __('Back to Homepage') }}</span>
             </a>
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#F3E6D5] text-[#800020] text-xs font-black uppercase tracking-wider mb-3 border border-[#800020]/20 shadow-sm">
-                <i data-lucide="search" class="w-4 h-4 text-[#D45060]"></i>
+
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-[#800020] text-xs font-black uppercase tracking-wider border border-[#F3E6D5] shadow-xs">
+                <i data-lucide="search" class="w-3.5 h-3.5 text-[#D45060]"></i>
                 <span>{{ __('Participant Lookup') }}</span>
             </div>
+        </div>
+
+        <div class="text-center mb-8">
             <h1 class="text-3xl font-black text-slate-900 tracking-tight">
                 {{ __('Check Registration Status') }}
             </h1>

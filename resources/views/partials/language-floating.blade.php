@@ -3,11 +3,6 @@
     <div class="relative">
         <!-- Upward Dropdown Menu -->
         <div id="floating-lang-menu" class="hidden absolute bottom-full left-0 mb-3 w-56 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-slate-200/90 p-2 transition-all duration-200 origin-bottom-left">
-            <div class="px-3 py-2 border-b border-slate-100 flex items-center justify-between">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">{{ __('Language') }}</span>
-                <span class="text-[10px] font-semibold bg-[#FFF9F2] text-[#800020] px-2 py-0.5 rounded-full border border-slate-200">5 Languages</span>
-            </div>
-
             <div class="py-1 space-y-0.5">
                 <!-- English -->
                 <a href="{{ route('lang.switch', 'en') }}" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors {{ app()->getLocale() == 'en' ? 'bg-[#800020] text-white font-bold shadow-sm' : 'text-slate-700 hover:bg-[#FFF9F2]' }}">

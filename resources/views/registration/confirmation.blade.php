@@ -3,15 +3,15 @@
 @section('title', __('Registration Submitted Successfully!') . ' | ICSET 2027')
 
 @section('content')
-<section class="pt-32 pb-20 bg-slate-50 min-h-screen">
+<section class="pt-32 pb-20 bg-[#FFF9F2] min-h-screen">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Success Alert -->
         <div class="text-center mb-8">
-            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 shadow-sm border border-emerald-200">
-                <i data-lucide="check" class="w-8 h-8"></i>
+            <div class="w-16 h-16 rounded-full bg-white text-[#D45060] flex items-center justify-center mx-auto mb-4 shadow-md border border-[#F3E6D5]">
+                <i data-lucide="check" class="w-8 h-8 text-[#D45060]"></i>
             </div>
-            <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">
+            <h1 class="text-3xl font-black text-slate-900 tracking-tight">
                 {{ __('Registration Submitted Successfully!') }}
             </h1>
             <p class="mt-2 text-sm text-slate-600">
@@ -20,19 +20,19 @@
         </div>
 
         <!-- Registration Card / Invoice -->
-        <div id="print-area" class="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-xl mb-6">
+        <div id="print-area" class="bg-white rounded-[2rem] p-8 sm:p-10 border border-[#F3E6D5] shadow-xl mb-6">
             
             <!-- Card Header -->
-            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center pb-6 border-b border-slate-100 gap-4">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center pb-6 border-b border-[#F3E6D5] gap-4">
                 <div>
                     <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">{{ __('Registration Code') }}</span>
-                    <span class="text-2xl font-extrabold text-emerald-700 tracking-tight font-mono">{{ $registration->reg_number }}</span>
+                    <span class="text-2xl font-black text-[#800020] tracking-tight font-mono">{{ $registration->reg_number }}</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider
-                        @if($registration->payment_status == 'verified') bg-emerald-100 text-emerald-800
-                        @elseif($registration->payment_status == 'rejected') bg-rose-100 text-rose-800
-                        @else bg-amber-100 text-amber-800
+                    <span class="px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider
+                        @if($registration->payment_status == 'verified') bg-emerald-100 text-emerald-800 border border-emerald-200
+                        @elseif($registration->payment_status == 'rejected') bg-rose-100 text-rose-800 border border-rose-200
+                        @else bg-[#FFF9F2] text-[#800020] border border-[#F3E6D5]
                         @endif">
                         Status: {{ ucfirst($registration->payment_status) }}
                     </span>
@@ -105,7 +105,7 @@
                     <a href="{{ route('registration.check') }}" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 font-bold text-xs text-center transition-colors">
                         {{ __('Check Status') }}
                     </a>
-                    <a href="{{ route('home') }}" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs text-center shadow-md transition-colors">
+                    <a href="{{ route('home') }}" class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-[#800020] hover:bg-[#5C0017] text-white font-extrabold text-xs text-center shadow-md transition-all">
                         {{ __('Back to Homepage') }}
                     </a>
                 </div>
