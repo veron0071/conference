@@ -14,8 +14,13 @@ use App\Models\Registration;
 use App\Models\ProgrammeSession;
 use App\Models\Faq;
 use App\Models\Partner;
+use App\Mail\PaymentVerifiedMail;
+use App\Mail\RegistrationSubmittedMail;
+use App\Mail\ConferenceMeetingLinkMail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 
 class AdminController extends Controller
 {
@@ -105,7 +110,10 @@ class AdminController extends Controller
 
     public function showRegistration($id)
     {
-        $registration = Registration::with('track')->findOrFail($id);
+        $registration = Registration::with('track')
+            ->where('id', $id)
+            ->orWhere('reg_number', $id)
+            ->firstOrFail();
         return view('admin.registrations.show', compact('registration'));
     }
 
@@ -116,15 +124,105 @@ class AdminController extends Controller
             'admin_notes' => 'nullable|string',
         ]);
 
-        $registration = Registration::findOrFail($id);
+        $registration = Registration::where('id', $id)
+            ->orWhere('reg_number', $id)
+            ->firstOrFail();
+        $oldStatus = $registration->payment_status;
         $registration->update($validated);
+
+        // Send payment verified email if status changed to verified
+        if ($validated['payment_status'] === 'verified' && $oldStatus !== 'verified' && !empty($registration->email)) {
+            try {
+                Mail::to($registration->email)->send(new PaymentVerifiedMail($registration));
+            } catch (\Throwable $e) {
+                Log::error('Payment verified mail error for ' . $registration->reg_number . ': ' . $e->getMessage());
+            }
+        }
 
         return back()->with('success', 'Participant registration status updated successfully.');
     }
 
+    public function resendEmail(Request $request, $id)
+    {
+        $type = $request->input('type', 'registration');
+        $registration = Registration::where('id', $id)
+            ->orWhere('reg_number', $id)
+            ->firstOrFail();
+
+        if (empty($registration->email)) {
+            return back()->withErrors(['email' => 'Participant does not have a valid email address.']);
+        }
+
+        try {
+            if ($type === 'verified') {
+                Mail::to($registration->email)->send(new PaymentVerifiedMail($registration));
+                return back()->with('success', 'Official payment verification email sent successfully to ' . $registration->email);
+            } else {
+                Mail::to($registration->email)
+                    ->cc(config('mail.from.address', 'icset@unwahas.ac.id'))
+                    ->send(new RegistrationSubmittedMail($registration));
+                return back()->with('success', 'Registration confirmation email sent successfully to ' . $registration->email);
+            }
+        } catch (\Throwable $e) {
+            Log::error('Resend email error for ' . $registration->reg_number . ': ' . $e->getMessage());
+            return back()->withErrors(['mail' => 'Failed to send email: ' . $e->getMessage()]);
+        }
+    }
+
+    public function broadcastMeetingLink(Request $request)
+    {
+        $validated = $request->validate([
+            'subject' => 'required|string|max:255',
+            'platform' => 'required|string|max:100',
+            'meeting_url' => 'required|url|max:500',
+            'meeting_id' => 'nullable|string|max:100',
+            'passcode' => 'nullable|string|max:100',
+            'meeting_date' => 'nullable|string|max:100',
+            'meeting_time' => 'nullable|string|max:100',
+            'target_audience' => 'required|in:verified,online,all',
+            'additional_notes' => 'nullable|string|max:2000',
+        ]);
+
+        $query = Registration::whereNotNull('email')->where('email', '!=', '');
+
+        if ($validated['target_audience'] === 'verified') {
+            $query->where('payment_status', 'verified');
+        } elseif ($validated['target_audience'] === 'online') {
+            $query->where('attendance_type', 'online');
+        }
+
+        $participants = $query->get();
+
+        if ($participants->isEmpty()) {
+            return back()->withErrors(['broadcast' => 'Tidak ditemukan peserta dengan target yang dipilih.']);
+        }
+
+        $sentCount = 0;
+        $failedCount = 0;
+
+        foreach ($participants as $participant) {
+            try {
+                Mail::to($participant->email)->send(new ConferenceMeetingLinkMail($participant, $validated));
+                $sentCount++;
+            } catch (\Throwable $e) {
+                $failedCount++;
+                Log::error("Broadcast error for {$participant->email} ({$participant->reg_number}): " . $e->getMessage());
+            }
+        }
+
+        $msg = "Link conference meeting berhasil dikirimkan ke {$sentCount} peserta.";
+        if ($failedCount > 0) {
+            $msg .= " ({$failedCount} email gagal dikirim, cek error log).";
+        }
+
+        return back()->with('success', $msg);
+    }
+
     public function deleteRegistration($id)
     {
-        $registration = Registration::findOrFail($id);
+        $registration = Registration::where('id', $id)
+            ->orWhere('reg_number', $id)
+            ->firstOrFail();
         $registration->delete();
 
         return redirect()->route('admin.registrations')->with('success', 'Registration record deleted.');

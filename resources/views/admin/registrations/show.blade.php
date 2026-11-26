@@ -120,6 +120,7 @@
                             <option value="verified" {{ $registration->payment_status == 'verified' ? 'selected' : '' }}>Verified (Approved)</option>
                             <option value="rejected" {{ $registration->payment_status == 'rejected' ? 'selected' : '' }}>Rejected</option>
                         </select>
+                        <p class="text-[11px] text-slate-400 mt-1">Mengubah status ke <strong>Verified</strong> otomatis mengirimkan email konfirmasi resmi peserta.</p>
                     </div>
 
                     <div>
@@ -132,6 +133,37 @@
                         Update Status
                     </button>
                 </form>
+            </div>
+
+            <!-- Email Notification Card -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
+                <h4 class="text-xs font-bold text-slate-700 uppercase flex items-center gap-1.5">
+                    <i data-lucide="mail" class="w-4 h-4 text-navy"></i>
+                    <span>Notifikasi Email Peserta</span>
+                </h4>
+                <p class="text-[11px] text-slate-500">
+                    Kirim ulang notifikasi resmi ke email: <strong class="text-slate-800">{{ $registration->email }}</strong>
+                </p>
+
+                <div class="space-y-2 pt-1">
+                    <form action="{{ route('admin.registrations.resend-email', $registration->id) }}" method="POST">
+                        @csrf
+                        <input type="hidden" name="type" value="registration">
+                        <button type="submit" class="w-full py-2 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center gap-2 transition-colors">
+                            <i data-lucide="send" class="w-3.5 h-3.5 text-navy"></i>
+                            <span>Kirim Ulang Bukti Pendaftaran</span>
+                        </button>
+                    </form>
+
+                    <form action="{{ route('admin.registrations.resend-email', $registration->id) }}" method="POST">
+                        @csrf
+                        <input type="hidden" name="type" value="verified">
+                        <button type="submit" class="w-full py-2 px-3 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center justify-center gap-2 transition-colors">
+                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+                            <span>Kirim Email Verifikasi Lunas</span>
+                        </button>
+                    </form>
+                </div>
             </div>
 
             <!-- Payment Proof Image / File -->

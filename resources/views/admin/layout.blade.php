@@ -17,37 +17,23 @@
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
                     },
                     colors: {
-                        petrol: {
-                            DEFAULT: '#800020',
-                            950: '#38000d',
-                            900: '#4d0013',
-                            800: '#5C0017',
-                            700: '#5C0017',
-                            600: '#800020',
-                            500: '#5C0017',
-                        },
-                        teal: {
-                            DEFAULT: '#5C0017',
-                            600: '#016f76',
-                            500: '#5C0017',
-                            400: '#029fa9',
-                        },
-                        mint: {
-                            DEFAULT: '#D45060',
-                            500: '#D45060',
-                            400: '#22d3d1',
+                        navy: {
+                            DEFAULT: '#0A2558',
+                            950: '#04122C',
+                            900: '#071D42',
+                            800: '#0A2558',
+                            700: '#0F3470',
                         },
                         emerald: {
-                            50: '#FFF9F2',
-                            100: '#e0f7f6',
-                            200: '#b2ebe9',
-                            300: '#80dedc',
-                            400: '#D45060',
-                            500: '#5C0017',
-                            600: '#800020',
-                            700: '#5C0017',
-                            800: '#5C0017',
-                            900: '#4d0013',
+                            DEFAULT: '#0D7A5F',
+                            600: '#059669',
+                            500: '#0D7A5F',
+                            400: '#10B981',
+                        },
+                        gold: {
+                            DEFAULT: '#F59E0B',
+                            600: '#D97706',
+                            500: '#F59E0B',
                         }
                     }
                 }
@@ -68,14 +54,14 @@
             <div>
                 <!-- Brand -->
                 <div class="p-6 border-b border-slate-800 flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-[#D45060] text-white font-black flex items-center justify-center text-base shadow-sm">
-                        I
+                    <div class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-sm flex-shrink-0">
+                        <img src="{{ asset('images/logo-icset.png') }}" alt="ICSET 2027" class="h-7 w-auto object-contain">
                     </div>
                     <div>
                         <div class="flex items-center gap-1.5">
                             <span class="text-base font-extrabold text-white">ICSET 2027</span>
                         </div>
-                        <span class="text-[10px] font-bold text-[#D45060] uppercase tracking-widest">Admin Control</span>
+                        <span class="text-[10px] font-bold text-[#0D7A5F] uppercase tracking-widest">Admin Control</span>
                     </div>
                 </div>
 

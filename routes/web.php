@@ -37,8 +37,10 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 
     // Participant Registrations
     Route::get('/registrations', [AdminController::class, 'registrations'])->name('registrations');
+    Route::post('/registrations/broadcast-meeting-link', [AdminController::class, 'broadcastMeetingLink'])->name('registrations.broadcast-meeting');
     Route::get('/registrations/{id}', [AdminController::class, 'showRegistration'])->name('registrations.show');
     Route::post('/registrations/{id}/status', [AdminController::class, 'updateRegistrationStatus'])->name('registrations.status');
+    Route::post('/registrations/{id}/resend-email', [AdminController::class, 'resendEmail'])->name('registrations.resend-email');
     Route::delete('/registrations/{id}', [AdminController::class, 'deleteRegistration'])->name('registrations.delete');
 
     // Speakers Management

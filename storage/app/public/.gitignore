@@ -1,2 +1,6 @@
 *
 !.gitignore
+!posters/
+!posters/*
+!speakers/
+!speakers/*

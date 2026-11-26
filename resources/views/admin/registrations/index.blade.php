@@ -4,7 +4,27 @@
 @section('header_title', 'Participant & Author Registrations')
 
 @section('content')
-<div class="space-y-6">
+<div x-data="{ showBroadcastModal: false, platform: 'Zoom Meeting' }" class="space-y-6">
+
+    <!-- Top Action Header -->
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+        <div>
+            <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                <i data-lucide="users" class="w-4 h-4 text-emerald-600"></i>
+                <span>Manajemen & Verifikasi Peserta</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+                Total Terdaftar: <strong class="text-slate-800">{{ $registrations->total() }} peserta</strong> • 
+                Halaman {{ $registrations->currentPage() }} dari {{ $registrations->lastPage() }}
+            </p>
+        </div>
+
+        <button @click="showBroadcastModal = true" type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0A2558] hover:bg-[#071D42] text-white text-xs font-bold shadow-md shadow-navy/20 transition-all hover:scale-105 flex-shrink-0">
+            <i data-lucide="video" class="w-4 h-4 text-[#F59E0B]"></i>
+            <span>Broadcast Link Conference</span>
+        </button>
+    </div>
 
     <!-- Filters & Search Bar -->
     <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
@@ -111,6 +131,144 @@
 
         <div class="p-4 border-t border-slate-100">
             {{ $registrations->links() }}
+        </div>
+    </div>
+
+    <!-- Modal Broadcast Meeting Link -->
+    <div x-show="showBroadcastModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto"
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0">
+        
+        <div @click.away="showBroadcastModal = false" class="bg-white rounded-3xl max-w-2xl w-full border border-slate-200 shadow-2xl overflow-hidden my-8"
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 scale-95"
+            x-transition:enter-end="opacity-100 scale-100">
+
+            <!-- Modal Header -->
+            <div class="bg-[#0A2558] p-6 text-white flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center border border-white/20">
+                        <i data-lucide="video" class="w-5 h-5 text-[#F59E0B]"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-base tracking-tight text-white">Broadcast Link Conference Meeting</h3>
+                        <p class="text-xs text-slate-300">Kirim email tautan Zoom / Google Meet resmi ke seluruh peserta terdaftar</p>
+                    </div>
+                </div>
+
+                <button @click="showBroadcastModal = false" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Modal Form -->
+            <form action="{{ route('admin.registrations.broadcast-meeting') }}" method="POST" class="p-6 space-y-4 text-xs" onsubmit="return confirm('Apakah Anda yakin ingin menyiarkan link conference ini ke seluruh peserta target?');">
+                @csrf
+
+                <!-- Target Audience -->
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1.5 uppercase">Target Peserta Penerima Email</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <label class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50/50 cursor-pointer transition-colors">
+                            <input type="radio" name="target_audience" value="verified" checked class="text-emerald-600 focus:ring-emerald-500">
+                            <div>
+                                <span class="font-bold text-slate-800 block text-xs">Peserta Lunas</span>
+                                <span class="text-[10px] text-slate-400">Status Verified</span>
+                            </div>
+                        </label>
+                        <label class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50/50 cursor-pointer transition-colors">
+                            <input type="radio" name="target_audience" value="online" class="text-emerald-600 focus:ring-emerald-500">
+                            <div>
+                                <span class="font-bold text-slate-800 block text-xs">Moda Online</span>
+                                <span class="text-[10px] text-slate-400">Virtual Attendees</span>
+                            </div>
+                        </label>
+                        <label class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50/50 cursor-pointer transition-colors">
+                            <input type="radio" name="target_audience" value="all" class="text-emerald-600 focus:ring-emerald-500">
+                            <div>
+                                <span class="font-bold text-slate-800 block text-xs">Semua Peserta</span>
+                                <span class="text-[10px] text-slate-400">Pending & Verified</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Platform & Subject -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1.5 uppercase">Platform</label>
+                        <select name="platform" x-model="platform" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 font-semibold focus:ring-2 focus:ring-emerald-500 outline-none bg-white">
+                            <option value="Zoom Meeting">Zoom Meeting</option>
+                            <option value="Google Meet">Google Meet</option>
+                            <option value="Microsoft Teams">Microsoft Teams</option>
+                            <option value="YouTube Live / Zoom">YouTube Live / Zoom</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block font-bold text-slate-700 mb-1.5 uppercase">Subjek / Topik Sesi</label>
+                        <input type="text" name="subject" required value="Link Akses Virtual Conference ICSET 2027"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none">
+                    </div>
+                </div>
+
+                <!-- Meeting URL -->
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1.5 uppercase">Tautan Ruang Meeting (URL Link)</label>
+                    <input type="url" name="meeting_url" required placeholder="https://zoom.us/j/123456789 atau https://meet.google.com/abc-defg-hij"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none font-mono">
+                </div>
+
+                <!-- Meeting ID & Passcode -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1.5 uppercase">Meeting ID (Opsional)</label>
+                        <input type="text" name="meeting_id" placeholder="Contoh: 890 1234 5678"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none font-mono">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1.5 uppercase">Passcode / PIN (Opsional)</label>
+                        <input type="text" name="passcode" placeholder="Contoh: ICSET2027"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none font-mono">
+                    </div>
+                </div>
+
+                <!-- Date & Time -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1.5 uppercase">Tanggal Pelaksanaan</label>
+                        <input type="text" name="meeting_date" value="3 - 4 Agustus 2027"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1.5 uppercase">Waktu / Jadwal</label>
+                        <input type="text" name="meeting_time" value="08:00 WIB (GMT+7) s/d Selesai"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none">
+                    </div>
+                </div>
+
+                <!-- Additional Notes -->
+                <div>
+                    <label class="block font-bold text-slate-700 mb-1.5 uppercase">Catatan / Pesan Tambahan Panitia</label>
+                    <textarea name="additional_notes" rows="2" placeholder="Tuliskan petunjuk khusus, link buku panduan (guidebook), atau arahan presentasi..."
+                        class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-emerald-500 outline-none"></textarea>
+                </div>
+
+                <!-- Footer Action Buttons -->
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+                    <button @click="showBroadcastModal = false" type="button" class="py-2.5 px-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 font-bold transition-colors">
+                        Batal
+                    </button>
+                    <button type="submit" class="inline-flex items-center gap-2 py-2.5 px-5 rounded-xl bg-[#0D7A5F] hover:bg-[#0A634D] text-white font-bold shadow-md shadow-emerald-700/20 transition-all hover:scale-105">
+                        <i data-lucide="send" class="w-4 h-4 text-white"></i>
+                        <span>Kirim Broadcast Email Sekarang</span>
+                    </button>
+                </div>
+
+            </form>
         </div>
     </div>
 

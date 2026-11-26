@@ -6,7 +6,10 @@ use App\Models\ConferenceSetting;
 use App\Models\Track;
 use App\Models\RegistrationFee;
 use App\Models\Registration;
+use App\Mail\RegistrationSubmittedMail;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 
 class RegistrationController extends Controller
 {
@@ -60,8 +63,17 @@ class RegistrationController extends Controller
             'paper_title' => $validated['paper_title'] ?? null,
             'abstract' => $validated['abstract'] ?? null,
             'payment_proof' => $proofPath,
-            'payment_status' => $proofPath ? 'pending' : 'pending',
+            'payment_status' => 'pending',
         ]);
+
+        // Send registration confirmation email automatically
+        try {
+            Mail::to($registration->email)
+                ->cc(config('mail.from.address', 'icset@unwahas.ac.id'))
+                ->send(new RegistrationSubmittedMail($registration));
+        } catch (\Throwable $e) {
+            Log::error('Registration mail error for ' . $registration->reg_number . ': ' . $e->getMessage());
+        }
 
         return redirect()->route('registration.confirmation', ['reg_number' => $registration->reg_number])
             ->with('success', 'Registration submitted successfully! Please retain your registration code.');
