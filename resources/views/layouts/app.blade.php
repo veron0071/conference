@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
@@ -236,13 +236,9 @@
         }
     </style>
 </head>
-<body class="bg-[#F8FAFC] text-slate-800 antialiased selection:bg-[#0D7A5F] selection:text-white">
-
+<body class="bg-[#0A2558] text-slate-800 antialiased selection:bg-[#0D7A5F] selection:text-white">
     @include('partials.navbar')
-
-    <main>
-        @yield('content')
-    </main>
+    <main>@yield('content')</main>
 
     @include('partials.footer')
 

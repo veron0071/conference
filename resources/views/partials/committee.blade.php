@@ -1,4 +1,4 @@
-﻿<section id="committee" class="py-20 lg:py-28 bg-slate-50 relative border-t border-slate-200">
+<section id="committee" class="py-20 lg:py-28 bg-slate-50 relative border-t border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Section Header -->

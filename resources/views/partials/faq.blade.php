@@ -1,4 +1,4 @@
-﻿<section id="faq" class="py-20 lg:py-28 bg-white relative border-t border-slate-200">
+<section id="faq" class="py-20 lg:py-28 bg-white relative border-t border-slate-200">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Header (Kadu Pill Style) -->

@@ -1,26 +1,26 @@
-﻿<header id="main-nav" class="fixed top-3 sm:top-5 left-0 right-0 z-50 transition-all duration-300 px-3 sm:px-6 pointer-events-none">
-    <div class="max-w-7xl mx-auto pointer-events-auto">
+<header id="main-nav" class="fixed top-3 sm:top-5 left-0 right-0 z-50 transition-all duration-300 px-3 sm:px-6 pointer-events-none">
+    <div class="max-w-6xl mx-auto pointer-events-auto">
         <!-- Floating Pill Container (Navbar) -->
-        <div id="nav-pill-container" class="bg-white/95 backdrop-blur-md rounded-full px-4 sm:px-6 py-2.5 sm:py-3 shadow-xl shadow-black/8 border border-slate-200 flex items-center justify-between transition-all duration-300">
+        <div id="nav-pill-container" class="bg-white/95 backdrop-blur-md rounded-full px-5 sm:px-6 py-2.5 sm:py-3 shadow-xl shadow-black/8 border border-slate-200 flex items-center justify-between gap-4 transition-all duration-300">
             
             <!-- Brand Logo -->
-            <a href="{{ route('home') }}" class="flex items-center group py-0.5">
+            <a href="{{ route('home') }}" class="flex items-center group py-0.5 flex-shrink-0">
                 <img src="{{ asset('images/logo-icset.png') }}?v={{ filemtime(public_path('images/logo-icset.png')) }}" alt="ICSET 2027" class="h-10 sm:h-12 w-auto object-contain group-hover:scale-105 transition-transform duration-300">
             </a>
 
             <!-- Desktop Navigation Links (Pill Style) -->
-            <nav class="hidden lg:flex items-center gap-1 xl:gap-1.5">
-                <a href="{{ route('home') }}#about" class="text-xs xl:text-sm font-bold text-slate-700 hover:text-[#0A2558] hover:bg-slate-100 px-3.5 py-1.5 rounded-full transition-all">{{ __('About') }}</a>
-                <a href="{{ route('home') }}#tracks" class="text-xs xl:text-sm font-bold text-slate-700 hover:text-[#0A2558] hover:bg-slate-100 px-3.5 py-1.5 rounded-full transition-all">{{ __('Tracks') }}</a>
-                <a href="{{ route('home') }}#speakers" class="text-xs xl:text-sm font-bold text-slate-700 hover:text-[#0A2558] hover:bg-slate-100 px-3.5 py-1.5 rounded-full transition-all">{{ __('Speakers') }}</a>
-                <a href="{{ route('home') }}#cfp" class="text-xs xl:text-sm font-bold text-slate-700 hover:text-[#0A2558] hover:bg-slate-100 px-3.5 py-1.5 rounded-full transition-all">{{ __('Call for Papers') }}</a>
-                <a href="{{ route('home') }}#programme" class="text-xs xl:text-sm font-bold text-slate-700 hover:text-[#0A2558] hover:bg-slate-100 px-3.5 py-1.5 rounded-full transition-all">{{ __('Programme') }}</a>
-                <a href="{{ route('home') }}#fees" class="text-xs xl:text-sm font-bold text-slate-700 hover:text-[#0A2558] hover:bg-slate-100 px-3.5 py-1.5 rounded-full transition-all">{{ __('Fees') }}</a>
-                <a href="{{ route('home') }}#faq" class="text-xs xl:text-sm font-bold text-slate-700 hover:text-[#0A2558] hover:bg-slate-100 px-3.5 py-1.5 rounded-full transition-all">{{ __('FAQ') }}</a>
+            <nav class="hidden lg:flex items-center gap-1.5 xl:gap-2">
+                <a href="{{ route('home') }}#about" class="text-xs xl:text-sm font-bold text-slate-700 hover:text-[#0A2558] hover:bg-slate-100 px-3 xl:px-3.5 py-1.5 rounded-full transition-all">{{ __('About') }}</a>
+                <a href="{{ route('home') }}#tracks" class="text-xs xl:text-sm font-bold text-slate-700 hover:text-[#0A2558] hover:bg-slate-100 px-3 xl:px-3.5 py-1.5 rounded-full transition-all">{{ __('Tracks') }}</a>
+                <a href="{{ route('home') }}#speakers" class="text-xs xl:text-sm font-bold text-slate-700 hover:text-[#0A2558] hover:bg-slate-100 px-3 xl:px-3.5 py-1.5 rounded-full transition-all">{{ __('Speakers') }}</a>
+                <a href="{{ route('home') }}#cfp" class="text-xs xl:text-sm font-bold text-slate-700 hover:text-[#0A2558] hover:bg-slate-100 px-3 xl:px-3.5 py-1.5 rounded-full transition-all">{{ __('Call for Papers') }}</a>
+                <a href="{{ route('home') }}#programme" class="text-xs xl:text-sm font-bold text-slate-700 hover:text-[#0A2558] hover:bg-slate-100 px-3 xl:px-3.5 py-1.5 rounded-full transition-all">{{ __('Programme') }}</a>
+                <a href="{{ route('home') }}#fees" class="text-xs xl:text-sm font-bold text-slate-700 hover:text-[#0A2558] hover:bg-slate-100 px-3 xl:px-3.5 py-1.5 rounded-full transition-all">{{ __('Fees') }}</a>
+                <a href="{{ route('home') }}#faq" class="text-xs xl:text-sm font-bold text-slate-700 hover:text-[#0A2558] hover:bg-slate-100 px-3 xl:px-3.5 py-1.5 rounded-full transition-all">{{ __('FAQ') }}</a>
             </nav>
 
             <!-- Action CTA -->
-            <div class="hidden sm:flex items-center gap-2.5">
+            <div class="hidden sm:flex items-center gap-2.5 flex-shrink-0">
                 <a href="{{ route('conference.brochure') }}" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-700 hover:text-[#0A2558] hover:bg-slate-100 border border-slate-200 transition-all">
                     <i data-lucide="download" class="w-3.5 h-3.5 text-[#0D7A5F]"></i>
                     <span>{{ __('Brochure') }}</span>

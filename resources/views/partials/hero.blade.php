@@ -1,4 +1,4 @@
-﻿<section id="hero" class="relative pt-32 pb-16 lg:pt-36 lg:pb-20 hero-pattern text-white overflow-hidden border-b border-[#0A2558]/30">
+<section id="hero" class="relative pt-24 pb-14 lg:pt-28 lg:pb-16 hero-pattern text-white overflow-hidden border-b border-[#0A2558]/30">
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- 2-Column Academic Hero Grid -->

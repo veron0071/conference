@@ -3,8 +3,7 @@
 @section('title', 'ICSET 2027 | The 1st International Conference on Sustainable Economic Transformation')
 
 @section('content')
-    {{-- Hero Section --}}
-    @include('partials.hero')
+@include('partials.hero')
 
     {{-- About Section --}}
     @include('partials.about')

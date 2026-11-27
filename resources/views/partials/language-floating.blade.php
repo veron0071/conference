@@ -1,4 +1,4 @@
-﻿<!-- Floating Language Selector (Pojok Kiri Bawah) -->
+<!-- Floating Language Selector (Pojok Kiri Bawah) -->
 <div id="floating-lang-container" class="fixed bottom-6 left-6 z-50 font-sans">
     <div class="relative">
         <!-- Upward Dropdown Menu -->

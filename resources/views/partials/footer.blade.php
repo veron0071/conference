@@ -1,4 +1,4 @@
-﻿<footer class="bg-[#04122C] text-slate-300 py-16 border-t border-white/10">
+<footer class="bg-[#04122C] text-slate-300 py-16 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
             

@@ -1,4 +1,4 @@
-﻿<section id="cfp" class="py-20 lg:py-28 bg-[#071D42] text-white relative">
+<section id="cfp" class="py-20 lg:py-28 bg-[#071D42] text-white relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         
         <!-- Section Header -->
